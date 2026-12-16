@@ -1,0 +1,9 @@
+.env
+
+__pycache__/
+
+proposal.md
+
+nltk_data/
+logs/
+local_knowledge_base/
