@@ -37,7 +37,7 @@ def main():
                 ssl_keyfile=args.ssl_keyfile,
                 ssl_certfile=args.ssl_certfile)
     except Exception as e:
-        logger.error("Api Server 启动失败：", e)
+        logger.error(f"Api Server 启动失败：{e}")
         sys.stderr.write("Fail to start application")
 
 

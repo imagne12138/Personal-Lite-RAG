@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Studio · Lite-RAG</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2317181b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/retrieval.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="关闭导航" hidden></button>
+
+    <!-- ==================== 应用侧栏 ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <div class="brand-text">
+          <strong>RAG Studio</strong>
+          <span>Lite-RAG Console</span>
+        </div>
+      </div>
+
+      <div class="kb-switcher">
+        <label class="nav-label" for="globalKbSelect">当前知识库</label>
+        <select id="globalKbSelect" class="select" aria-label="切换当前知识库"></select>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="模块导航">
+        <div class="nav-label">Workspace</div>
+        <a href="#/kb" data-nav="kb">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5" ry="2"/><path d="M3 3.5v4c0 1.1 2.2 2 5 2s5-.9 5-2v-4"/><path d="M3 7.5v4c0 1.1 2.2 2 5 2s5-.9 5-2v-4"/></svg>
+          <span>Knowledge Bases</span>
+        </a>
+        <a href="#/retrieval" data-nav="retrieval">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2 13.5 13.5"/><path d="M5.2 7h3.6M7 5.2v3.6"/></svg>
+          <span>Retrieval Lab</span>
+        </a>
+        <a href="#/chat" data-nav="chat">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7l-2.6 2v-2H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></svg>
+          <span>Chat Playground</span>
+          <span class="tag">基础</span>
+        </a>
+        <a href="#/traces" data-nav="traces">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h2l1.4-4 2.2 8 1.4-4h4"/></svg>
+          <span>Observability</span>
+          <span class="tag">待接入</span>
+        </a>
+        <a href="#/evaluation" data-nav="evaluation">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6"/><path d="M2 13.5h12"/></svg>
+          <span>Evaluation</span>
+          <span class="tag">待接入</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="health" id="shellHealth">
+          <span class="dot" id="shellHealthDot"></span>
+          <span id="shellHealthText">连接中…</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== 主区域 ==================== -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" type="button" aria-label="打开导航">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+        </button>
+        <nav class="crumbs" id="crumbs" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <span class="demo-pill" id="topbarDemoPill" hidden><span class="dot"></span><span>DEMO</span></span>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="切换主题"></button>
+        </div>
+      </header>
+
+      <div class="banner" id="appBanner" role="status" hidden></div>
+
+      <main class="view" id="view" tabindex="-1">
+        <section class="page page-kb" id="page-kb" hidden></section>
+        <section class="page page-retrieval" id="page-retrieval" hidden></section>
+        <section class="page page-chat" id="page-chat" hidden></section>
+        <section class="page page-placeholder" id="page-placeholder" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="sheetRoot"></div>
+  <div id="popoverRoot"></div>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    // 通过网关（http）访问时使用真实后端；直接双击打开（file://）或带 ?demo=1 时使用内置模拟数据
+    window.RAG_CONFIG = {
+      demo: new URLSearchParams(location.search).has("demo") || location.protocol === "file:",
+      gatewayBase: ""
+    };
+  </script>
+  <script src="js/markdown.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/kb.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/retrieval.js"></script>
+  <script src="js/placeholder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

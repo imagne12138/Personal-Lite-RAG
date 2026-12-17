@@ -1,0 +1,182 @@
+/* ==========================================================================
+   RAG Studio · Design Tokens
+   基调：Linear / Vercel —— 中性色、紧凑密度、细边框、低饱和状态色。
+   色板来源：Preline theme-generator（theme `rag-studio`，hue 270，style soft，
+   tailwind gray zinc，自定义深色中性灰），在项目内映射为语义变量。
+   ========================================================================== */
+
+:root {
+  /* ---------- 调色板（生成结果，OKLCH） ---------- */
+  --palette-brand-50: oklch(92.8% 0.012 270);
+  --palette-brand-100: oklch(88.6% 0.020 270);
+  --palette-brand-200: oklch(80.4% 0.035 270);
+  --palette-brand-300: oklch(72.4% 0.055 270);
+  --palette-brand-400: oklch(64.6% 0.075 270);
+  --palette-brand-500: oklch(57.0% 0.085 270);
+  --palette-brand-600: oklch(49.6% 0.080 270);
+  --palette-brand-700: oklch(42.4% 0.070 270);
+  --palette-brand-800: oklch(35.4% 0.055 270);
+  --palette-brand-900: oklch(28.6% 0.040 270);
+  --palette-brand-950: oklch(25.3% 0.030 270);
+
+  --palette-gray-50: oklch(98.0% 0.002 270);
+  --palette-gray-100: oklch(95.5% 0.004 270);
+  --palette-gray-200: oklch(89.7% 0.008 270);
+  --palette-gray-300: oklch(82.7% 0.012 270);
+  --palette-gray-400: oklch(73.0% 0.018 270);
+  --palette-gray-500: oklch(62.5% 0.020 270);
+  --palette-gray-600: oklch(52.8% 0.016 270);
+  --palette-gray-700: oklch(41.4% 0.012 270);
+  --palette-gray-800: oklch(26.9% 0.006 270);
+  --palette-gray-900: oklch(20.5% 0.004 270);
+  --palette-gray-950: oklch(14.1% 0.002 270);
+  --palette-white: #ffffff;
+
+  /* ---------- 尺寸 / 排版 ---------- */
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --row-h: 36px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---------- 浅色语义 tokens ---------- */
+  color-scheme: light;
+
+  --bg: var(--palette-gray-50);
+  --bg-subtle: var(--palette-gray-100);
+  --bg-muted: color-mix(in srgb, var(--palette-gray-200) 62%, var(--palette-gray-50));
+  --surface: var(--palette-white);
+  --surface-hover: var(--palette-gray-50);
+  --sidebar-bg: var(--palette-gray-50);
+
+  --border: var(--palette-gray-200);
+  --border-soft: color-mix(in srgb, var(--palette-gray-200) 54%, var(--palette-white));
+  --border-strong: var(--palette-gray-300);
+
+  --text: var(--palette-gray-900);
+  --text-secondary: var(--palette-gray-700);
+  --text-muted: var(--palette-gray-500);
+
+  --accent: var(--palette-gray-900);
+  --accent-fg: var(--palette-white);
+  --accent-hover: var(--palette-gray-800);
+
+  --brand: var(--palette-brand-600);
+  --brand-hover: var(--palette-brand-700);
+  --brand-soft: var(--palette-brand-100);
+  --focus: var(--palette-brand-600);
+  --link: var(--palette-brand-700);
+
+  --ok: #18794e;
+  --ok-soft: #ecfdf3;
+  --warn: #9a5b06;
+  --warn-soft: #fff8eb;
+  --err: #b42318;
+  --err-soft: #fef3f2;
+
+  --dot-vector: var(--palette-gray-600);
+  --dot-graphrag: #6c5fc7;
+  --dot-nebula: #2f7d68;
+
+  --shadow-sheet: -18px 0 48px rgba(16, 17, 20, .10);
+  --shadow-pop: 0 14px 36px rgba(16, 17, 20, .12), 0 2px 6px rgba(16, 17, 20, .05);
+  --shadow-card: 0 1px 2px rgba(16, 17, 20, .04);
+  --overlay-bg: rgba(16, 17, 20, .30);
+}
+
+/* ---------- 深色语义 tokens（跟随系统） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: var(--palette-gray-950);
+    --bg-subtle: var(--palette-gray-900);
+    --bg-muted: var(--palette-gray-800);
+    --surface: var(--palette-gray-900);
+    --surface-hover: var(--palette-gray-800);
+    --sidebar-bg: var(--palette-gray-950);
+
+    --border: var(--palette-gray-800);
+    --border-soft: color-mix(in srgb, var(--palette-gray-800) 55%, var(--palette-gray-900));
+    --border-strong: var(--palette-gray-700);
+
+    --text: var(--palette-gray-100);
+    --text-secondary: var(--palette-gray-300);
+    --text-muted: var(--palette-gray-500);
+
+    --accent: var(--palette-gray-100);
+    --accent-fg: var(--palette-gray-950);
+    --accent-hover: var(--palette-white);
+
+    --brand: var(--palette-brand-300);
+    --brand-hover: var(--palette-brand-200);
+    --brand-soft: color-mix(in srgb, var(--palette-brand-400) 16%, transparent);
+    --focus: var(--palette-brand-300);
+    --link: var(--palette-brand-300);
+
+    --ok: #75dca2;
+    --ok-soft: rgba(117, 220, 162, .08);
+    --warn: #e8bf6e;
+    --warn-soft: rgba(232, 191, 110, .08);
+    --err: #f0958d;
+    --err-soft: rgba(240, 149, 141, .08);
+
+    --dot-vector: var(--palette-gray-400);
+    --dot-graphrag: #aba1ee;
+    --dot-nebula: #7fc5b1;
+
+    --shadow-sheet: -18px 0 48px rgba(0, 0, 0, .42);
+    --shadow-pop: 0 18px 44px rgba(0, 0, 0, .46), 0 2px 8px rgba(0, 0, 0, .30);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, .35);
+    --overlay-bg: rgba(0, 0, 0, .50);
+  }
+}
+
+/* ---------- 深色语义 tokens（手动切换） ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--palette-gray-950);
+  --bg-subtle: var(--palette-gray-900);
+  --bg-muted: var(--palette-gray-800);
+  --surface: var(--palette-gray-900);
+  --surface-hover: var(--palette-gray-800);
+  --sidebar-bg: var(--palette-gray-950);
+
+  --border: var(--palette-gray-800);
+  --border-soft: color-mix(in srgb, var(--palette-gray-800) 55%, var(--palette-gray-900));
+  --border-strong: var(--palette-gray-700);
+
+  --text: var(--palette-gray-100);
+  --text-secondary: var(--palette-gray-300);
+  --text-muted: var(--palette-gray-500);
+
+  --accent: var(--palette-gray-100);
+  --accent-fg: var(--palette-gray-950);
+  --accent-hover: var(--palette-white);
+
+  --brand: var(--palette-brand-300);
+  --brand-hover: var(--palette-brand-200);
+  --brand-soft: color-mix(in srgb, var(--palette-brand-400) 16%, transparent);
+  --focus: var(--palette-brand-300);
+  --link: var(--palette-brand-300);
+
+  --ok: #75dca2;
+  --ok-soft: rgba(117, 220, 162, .08);
+  --warn: #e8bf6e;
+  --warn-soft: rgba(232, 191, 110, .08);
+  --err: #f0958d;
+  --err-soft: rgba(240, 149, 141, .08);
+
+  --dot-vector: var(--palette-gray-400);
+  --dot-graphrag: #aba1ee;
+  --dot-nebula: #7fc5b1;
+
+  --shadow-sheet: -18px 0 48px rgba(0, 0, 0, .42);
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, .46), 0 2px 8px rgba(0, 0, 0, .30);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .35);
+  --overlay-bg: rgba(0, 0, 0, .50);
+}
