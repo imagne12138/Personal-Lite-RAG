@@ -1,0 +1,118 @@
+/* ==========================================================================
+   RAG Studio · Evaluation（Datasets / Experiments / Comparison）
+   ========================================================================== */
+
+.eval-body { padding-top: 2px; }
+
+.eval-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; align-items: start; }
+.eval-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.eval-side-card { padding: 10px; }
+.eval-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding: 0 2px; }
+.eval-side-head .rl-section-title { display: inline-flex; align-items: center; gap: 4px; }
+.eval-side-head .count { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--text-muted); }
+.eval-side-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
+.eval-side-note { padding: 0 4px; font-size: 11px; line-height: 1.55; color: var(--text-muted); margin: 0; }
+.eval-empty-list { padding: 10px 6px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+.eval-dataset-list { display: flex; flex-direction: column; gap: 2px; max-height: 52vh; overflow-y: auto; }
+.eval-ds-item {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left;
+  padding: 8px 9px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text-secondary);
+}
+.eval-ds-item:hover { background: var(--bg-subtle); color: var(--text); }
+.eval-ds-item.active { background: var(--bg-subtle); border-color: var(--border); color: var(--text); }
+.eval-ds-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.eval-ds-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 500; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eval-ds-item.active .eval-ds-name { font-weight: 600; }
+.eval-ds-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: var(--text-muted); }
+.eval-ds-meta .mono { font-size: 10.5px; }
+
+.badge-status.mini { height: 17px; padding: 0 5px; font-size: 9px; gap: 4px; flex: none; }
+.badge-status.mini .dot { width: 4px; height: 4px; }
+
+.eval-main { min-width: 0; }
+.eval-main-card { padding: 0; }
+.eval-main-head { margin-bottom: 12px; }
+.eval-main-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.eval-main-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; word-break: break-word; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.eval-main-meta { display: flex; align-items: center; gap: 5px 7px; flex-wrap: wrap; margin-top: 5px; font-size: 11.5px; color: var(--text-muted); }
+.eval-main-meta .mono { color: var(--text-secondary); font-size: 11px; }
+.eval-main-desc { margin: 8px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; max-width: 880px; }
+.eval-demo-banner {
+  display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 8px 10px;
+  border-left: 2px solid var(--warn); background: var(--warn-soft); color: var(--warn);
+  font-size: 12px; line-height: 1.55; border-radius: 0 6px 6px 0;
+}
+.eval-demo-banner svg { flex: none; margin-top: 2px; }
+.eval-demo-banner b { font-weight: 600; }
+
+/* ---------- 表格 ---------- */
+.eval-table td, .eval-table th { font-size: 12px; }
+.eval-item-query { font-size: 12.5px; font-weight: 500; color: var(--text); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 280px; }
+.eval-item-answer, .eval-item-rel, .eval-item-note { font-size: 11.5px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.eval-item-answer { max-width: 260px; }
+.eval-item-rel { max-width: 220px; }
+.eval-item-note { max-width: 120px; }
+.eval-item-actions { white-space: nowrap; }
+.eval-item-actions .btn-link { font-size: 11.5px; margin-right: 8px; }
+.eval-item-actions .btn-link.danger { color: var(--err); }
+.eval-item-actions .btn-link:last-child { margin-right: 0; }
+
+.eval-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr)); gap: 10px; }
+.eval-metric-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow-card); min-width: 0;
+}
+.eval-metric-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.eval-metric-dir { font-size: 10px; color: var(--text-muted); font-family: var(--mono); }
+.eval-metric-card .obs-metric-label { font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+.eval-metric-card .obs-metric-value { font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--text); }
+.eval-metric-card .obs-metric-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+.eval-defs { margin-top: 12px; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-subtle); }
+.eval-defs > summary { list-style: none; cursor: pointer; padding: 8px 10px; font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.eval-defs > summary::-webkit-details-marker { display: none; }
+.eval-defs > summary::before { content: '▸'; color: var(--text-muted); font-size: 10px; }
+.eval-defs[open] > summary::before { content: '▾'; }
+.eval-defs > summary:hover { color: var(--text); }
+.eval-defs ul { margin: 0; padding: 0 12px 10px 26px; display: flex; flex-direction: column; gap: 3px; }
+.eval-defs li { font-size: 11.5px; color: var(--text-secondary); line-height: 1.6; }
+.eval-defs li b { color: var(--text); font-weight: 600; }
+
+.eval-section { margin-top: 18px; }
+.eval-query-row { cursor: pointer; }
+.eval-query-row:focus-visible { background: var(--bg-subtle); outline-offset: -2px; }
+.eval-q-text { font-size: 12.5px; line-height: 1.5; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.engine-chev.expanded { transform: rotate(90deg); }
+.eval-detail-row td { background: var(--bg-subtle); padding: 12px 14px !important; border-bottom: 1px solid var(--border-soft); }
+.eval-query-detail { display: flex; flex-direction: column; gap: 10px; }
+.eval-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.eval-detail-block .insp-label { margin-bottom: 6px; }
+.eval-answer {
+  font-size: 12.5px; line-height: 1.65; color: var(--text); white-space: pre-wrap; word-break: break-word;
+  padding: 9px 10px; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--surface);
+}
+
+/* ---------- Comparison ---------- */
+.eval-compare-toolbar { margin-top: 2px; margin-bottom: 10px; gap: 8px; }
+.eval-compare-label { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-muted); text-transform: uppercase; }
+.eval-compare-select { width: 260px; max-width: 100%; }
+.eval-compare-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.eval-compare-col .insp-label { margin-bottom: 6px; }
+.eval-compare-col .eval-answer { margin-bottom: 8px; }
+.eval-compare-col .kv-list { grid-template-columns: 96px minmax(0, 1fr); font-size: 11.5px; }
+.rl-compare-table td.diff, .rl-compare-table tr.diff { background: var(--bg-subtle); }
+.rl-compare-table tr.diff td:first-child { font-weight: 550; color: var(--text); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .eval-layout { grid-template-columns: 1fr; }
+  .eval-dataset-list { max-height: 220px; }
+}
+@media (max-width: 740px) {
+  .eval-main-title { font-size: 16px; }
+  .eval-main-title-row { flex-direction: column; }
+  .eval-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eval-compare-toolbar .eval-compare-select { width: 100%; }
+  .eval-item-query, .eval-item-answer, .eval-item-rel { max-width: 200px; }
+}

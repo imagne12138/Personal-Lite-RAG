@@ -1,0 +1,164 @@
+/* ==========================================================================
+   RAG Studio · Observability（Trace 列表 / Trace Detail / 延迟与日志）
+   ========================================================================== */
+
+.obs-source-note {
+  margin: 2px 0 10px; padding: 7px 10px; border-radius: var(--radius);
+  border: 1px solid var(--border-soft); background: var(--bg-subtle);
+  font-size: 11.5px; color: var(--text-muted); line-height: 1.55;
+}
+.obs-toolbar-wrap { min-height: 0; }
+.obs-toolbar { margin-top: 12px; }
+.obs-toolbar .filter-select { width: 116px; }
+.obs-toolbar .filter-select.wide { width: 176px; }
+.obs-body { padding-top: 2px; }
+
+.rl-state-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.rl-state-card .empty { padding: 44px 24px; }
+.rl-state-card .empty .e-actions { margin-top: 8px; }
+
+/* ---------- 表格（复用 retrieval.css 的 .rl-table / .results-table） ---------- */
+.obs-table td, .obs-table th { font-size: 12px; }
+.obs-row { cursor: pointer; }
+.obs-row:focus-visible { background: var(--bg-subtle); outline-offset: -2px; }
+.obs-time { color: var(--text-secondary); white-space: nowrap; font-size: 11px; }
+.obs-kb { color: var(--text-secondary); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-query { -webkit-line-clamp: 1; font-size: 12.5px; }
+.obs-token { text-align: center; color: var(--text-muted); font-family: var(--mono); font-size: 11px; }
+.obs-trace-link { color: var(--link); white-space: nowrap; font-size: 11px; }
+.obs-row:hover .obs-trace-link { text-decoration: underline; }
+.obs-strategy-cell { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; }
+.obs-route-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.obs-route-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); flex: none; }
+.obs-route-dot.ok { background: var(--ok); }
+.obs-route-dot.err { background: var(--err); }
+.obs-route-dot.warn { background: var(--warn); }
+.obs-route-dot.muted { background: var(--text-muted); }
+.obs-error-summary { font-size: 11.5px; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.obs-error-summary.err { color: var(--err); }
+.obs-error-sample { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.obs-error-sample span { font-size: 11.5px; color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+
+/* ---------- 指标卡 ---------- */
+.obs-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+.obs-metric-grid-sm { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); max-width: 640px; }
+.obs-metric-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow-card); min-width: 0;
+}
+.obs-metric-label { font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+.obs-metric-value { font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--text); }
+.obs-metric-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.obs-metric-card.muted .obs-metric-value { color: var(--text-muted); }
+
+.obs-section { margin-top: 18px; }
+
+/* ---------- 延迟图表 ---------- */
+.obs-trend-card { padding: 14px 14px 10px; }
+.obs-trend {
+  display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 6px 2px 0;
+  overflow-x: auto; overflow-y: hidden;
+}
+.obs-bar-col {
+  flex: 1 0 34px; max-width: 58px; height: 100%; display: flex; flex-direction: column;
+  align-items: center; gap: 5px; min-width: 0;
+}
+.obs-bar-track {
+  flex: 1; width: 100%; max-width: 26px; min-height: 0; display: flex; align-items: flex-end;
+  border-bottom: 1px solid var(--border); padding-top: 4px;
+}
+.obs-bar-fill {
+  display: block; width: 100%; background: var(--brand); border-radius: 4px 4px 0 0; opacity: .82;
+  transition: opacity .12s ease;
+}
+.obs-bar-col:hover .obs-bar-fill, .obs-bar-col:focus-within .obs-bar-fill { opacity: 1; }
+.obs-bar-x { font-family: var(--mono); font-size: 9px; color: var(--text-muted); white-space: nowrap; }
+details.obs-table-view { margin-top: 10px; }
+details.obs-table-view > summary { list-style: none; cursor: pointer; font-size: 11.5px; color: var(--text-muted); user-select: none; }
+details.obs-table-view > summary::before { content: '▸'; margin-right: 5px; }
+details.obs-table-view[open] > summary::before { content: '▾'; }
+details.obs-table-view > summary::-webkit-details-marker { display: none; }
+details.obs-table-view > summary:hover { color: var(--text); }
+.obs-bar-cell { width: 140px; }
+.obs-inline-bar { display: inline-block; width: 100px; height: 6px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; vertical-align: middle; }
+.obs-inline-bar > span { display: block; height: 100%; background: var(--brand); border-radius: inherit; opacity: .85; }
+
+.obs-token-card { padding: 14px; }
+.obs-token-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* ---------- Trace Detail ---------- */
+.trace-detail-head { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
+.obs-back { align-self: flex-start; margin-left: -8px; gap: 5px; }
+.trace-detail-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.trace-detail-title-row .page-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.trace-detail-title-row .page-title .mono { font-size: 11.5px; font-weight: 400; }
+.trace-detail-query { font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; word-break: break-word; }
+.trace-detail-head .alert-line { margin-top: 0; }
+.obs-diag-line {
+  display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.55;
+  color: var(--text-secondary); padding: 2px 0;
+}
+.obs-diag-line svg { flex: none; margin-top: 2px; }
+.obs-diag-line.ok { color: var(--ok); }
+
+.trace-layout { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.trace-tree-card { padding: 12px 10px 10px; min-width: 0; }
+.trace-tree-card .rl-section-head { margin-bottom: 6px; padding: 0 4px; }
+.trace-tree { display: flex; flex-direction: column; gap: 1px; max-height: 62vh; overflow-y: auto; }
+.trace-row {
+  display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 8px 4px 8px;
+  border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--text-secondary);
+  border: none; background: transparent; text-align: left;
+}
+.trace-row:hover { background: var(--bg-subtle); color: var(--text); }
+.trace-row.selected { background: var(--bg-subtle); color: var(--text); font-weight: 550; }
+.trace-row.failed .trace-name { color: var(--err); }
+.trace-row:focus-visible { outline-offset: -2px; }
+.trace-twisty {
+  width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; background: transparent; color: var(--text-muted); border-radius: 4px;
+}
+.trace-twisty:hover { color: var(--text); background: var(--bg-muted); }
+.trace-twisty svg { transition: transform .12s ease; }
+.trace-twisty:not(.collapsed) svg { transform: rotate(90deg); }
+.trace-twisty.placeholder { visibility: hidden; }
+.trace-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--text-muted); }
+.trace-dot.ok { background: var(--ok); }
+.trace-dot.warn { background: var(--warn); }
+.trace-dot.err { background: var(--err); }
+.trace-dot.muted { background: var(--text-muted); }
+.trace-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trace-flag { font-family: var(--mono); font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
+.trace-flag.warn { color: var(--warn); }
+.trace-flag.err { color: var(--err); }
+.trace-flag.ok { color: var(--text-muted); }
+.trace-dur { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; flex: none; }
+
+.span-inspector-card { padding: 14px 16px 18px; min-width: 0; }
+.span-inspector-head { padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; }
+.span-inspector-kicker { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.span-inspector-title { margin: 5px 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; word-break: break-word; }
+.span-inspector-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; font-size: 12px; color: var(--text-secondary); }
+.span-inspector-card .obs-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.span-inspector-card .obs-section.first { margin-top: 12px; padding-top: 0; border-top: none; }
+.span-inspector-card .obs-section .insp-label { margin-bottom: 8px; }
+.span-inspector-card .code { max-height: 280px; margin: 0; }
+.obs-json-head { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.span-inspector-card .insp-error { margin: 0; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1000px) {
+  .trace-layout { grid-template-columns: 1fr; }
+  .trace-tree { max-height: 46vh; }
+}
+@media (max-width: 740px) {
+  .obs-toolbar .filter-select, .obs-toolbar .filter-select.wide { width: 100%; }
+  .obs-toolbar .search-wrap { flex: 1 1 100%; width: 100%; }
+  .obs-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .obs-trend { height: 130px; }
+  .obs-bar-cell { width: 90px; }
+  .obs-inline-bar { width: 60px; }
+  .obs-error-sample span { max-width: 160px; }
+  .trace-detail-title-row .run-actions { width: 100%; }
+  .span-inspector-card .code { max-height: 220px; }
+}

@@ -1,0 +1,20 @@
+.env
+.DS_Store
+
+__pycache__/
+
+proposal.md
+
+nltk_data/
+logs/
+local_knowledge_base/
+docs/
+
+CLAUDE.md
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+.claude/
+.playwright/
+.cursor/
+.postman/
+postman/
